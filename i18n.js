@@ -294,12 +294,12 @@ window.DATA_EN = {
 };
 
 window.DATA_EN.tools = {
-  "repoUrl": "https://github.com/winterainbow/microduck-tools",
   "commonNote": "Both tools run standalone without any robot board bridge. Android APKs are locally signed; Windows launchers listen only on 127.0.0.1 and have no commercial code-signing certificate. Verify SHA-256 after download.",
   "items": [
     {
       "name": "Bilibili Parser",
       "version": "v1.0",
+      "repoUrl": "https://github.com/winterainbow/bilibili-parser",
       "updated": "2026-12-26",
       "icon": "🎬",
       "desc": "Paste a public share link, short link, BV ID or av ID to view video info, switch parts, and save cover or platform-provided media formats.",
@@ -311,7 +311,7 @@ window.DATA_EN.tools = {
           "name": "B站解析-v1.0.apk",
           "size": "41 KB",
           "sha256": "46bff5c15e037bca36389872262f6165d29030aef17d9177d5188bc2022a551c",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0.apk"
+          "url": "https://github.com/winterainbow/bilibili-parser/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0.apk"
         },
         {
           "label": "Windows Launcher",
@@ -319,7 +319,7 @@ window.DATA_EN.tools = {
           "name": "B站解析-网页版-v1.0.exe",
           "size": "6.69 MB",
           "sha256": "33493d28e04555732fe48427679930294afa054eca5fa412c956632ebfb33180",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+          "url": "https://github.com/winterainbow/bilibili-parser/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
         },
         {
           "label": "Full Package (source + docs)",
@@ -327,7 +327,7 @@ window.DATA_EN.tools = {
           "name": "B站解析-v1.0-完整补丁.zip",
           "size": "6.81 MB",
           "sha256": "19fc51009d47e53986fb252d824bb5f5bfe750bd6e9963928174e397c8e56215",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+          "url": "https://github.com/winterainbow/bilibili-parser/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
         },
         {
           "label": "Installation Guide",
@@ -335,13 +335,14 @@ window.DATA_EN.tools = {
           "name": "B站解析-v1.0-安装说明.txt",
           "size": "2 KB",
           "sha256": "",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+          "url": "https://github.com/winterainbow/bilibili-parser/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
         }
       ]
     },
     {
       "name": "LAN Scanner",
       "version": "v1.0",
+      "repoUrl": "https://github.com/winterainbow/lan-scanner",
       "updated": "2026-12-26",
       "icon": "📡",
       "desc": "Inspect your local IP, subnet and gateway, discover devices on the current LAN, with stop, search, details and copy-IP support.",
@@ -353,7 +354,7 @@ window.DATA_EN.tools = {
           "name": "局域网扫描-v1.0.apk",
           "size": "33 KB",
           "sha256": "a90bc9d121d2494a24bfa5a4e9ed9d07065949e162e23066ffe3868274a4684c",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0.apk"
+          "url": "https://github.com/winterainbow/lan-scanner/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0.apk"
         },
         {
           "label": "Windows Launcher",
@@ -361,7 +362,7 @@ window.DATA_EN.tools = {
           "name": "局域网扫描-网页版-v1.0.exe",
           "size": "7.11 MB",
           "sha256": "effff12692894c4b9b32c1ca8ef5af9a1334e708f22ce7ca2153fb9c5c6173c8",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+          "url": "https://github.com/winterainbow/lan-scanner/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
         },
         {
           "label": "Full Package (source + docs)",
@@ -369,7 +370,7 @@ window.DATA_EN.tools = {
           "name": "局域网扫描-v1.0-完整补丁.zip",
           "size": "7.25 MB",
           "sha256": "a3999a2be57d3626d6824779deeac61c6536876932412488df535d4fa58fbfcb",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+          "url": "https://github.com/winterainbow/lan-scanner/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
         },
         {
           "label": "Installation Guide",
@@ -377,7 +378,7 @@ window.DATA_EN.tools = {
           "name": "局域网扫描-v1.0-安装说明.txt",
           "size": "2 KB",
           "sha256": "",
-          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+          "url": "https://github.com/winterainbow/lan-scanner/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
         }
       ]
     }

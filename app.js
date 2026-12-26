@@ -439,7 +439,7 @@
         '<div class="tool-files">' + fileRows + '</div>' +
         (tool.note ? '<p class="tool-note">' + esc(tool.note) + '</p>' : '') +
         (hashes ? '<details class="tool-hashes"><summary>' + shaTxt + '</summary>' + hashes + '</details>' : '') +
-        (t.repoUrl ? '<a class="tool-repo-link" href="' + esc(t.repoUrl) + '" target="_blank" rel="noopener">🔗 ' + repoTxt + ' ↗</a>' : '') +
+        (tool.repoUrl ? '<a class="tool-repo-link" href="' + esc(tool.repoUrl) + '" target="_blank" rel="noopener">🔗 ' + repoTxt + ' ↗</a>' : '') +
       '</article>';
     }).join('');
 

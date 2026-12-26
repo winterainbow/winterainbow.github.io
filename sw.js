@@ -2,7 +2,7 @@
  * sw.js —— Service Worker（PWA 离线缓存）
  * 策略：网络优先（在线永远拿最新资源）+ 离线回退缓存
  * ============================================================ */
-var CACHE = 'portfolio-v5';
+var CACHE = 'portfolio-v6';
 var ASSETS = [
   './',
   './index.html',
