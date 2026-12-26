@@ -16,11 +16,13 @@
 window.I18N_UI = {
   zh: {
     navHome: '首页', navAbout: '关于我', navSkills: '技能', navExp: '经历',
-    navProjects: '项目作品', navEdu: '教育', navContact: '联系', navHonors: '荣誉奖项', navArticles: '文章',
+    navProjects: '项目作品', navEdu: '教育', navContact: '联系', navHonors: '荣誉奖项', navArticles: '文章', navTools: '工具下载',
     btnResume: '下载简历', btnEdit: '编辑', btnContact: '联系我',
     secAbout: '关于我', secSkills: '专业技能', secExp: '工作经历', secProjects: '项目作品',
-    secEdu: '教育背景', secContact: '联系方式', secHonors: '荣誉奖项', secArticles: '技术文章',
+    secEdu: '教育背景', secContact: '联系方式', secHonors: '荣誉奖项', secArticles: '技术文章', secTools: '独立工具下载',
     articlesSub: '嵌入式开发笔记 · 持续更新',
+    toolsSub: 'Android / Windows 独立工具 · 无需板端桥接',
+    toolDownload: '下载', toolGuide: '查看说明', toolRepo: '查看仓库', toolSha: 'SHA-256', toolCopySha: '复制校验值', toolCopied: '已复制 SHA-256',
     honorsSub: '竞赛获奖 · 资格证书',
     contactEmail: '邮箱', contactPhone: '电话', contactLoc: '所在地', contactIntent: '求职意向',
     editTitle: '进入编辑模式', editSub: '请输入密码', editPwd: '密码', editBtn: '进入编辑',
@@ -37,11 +39,13 @@ window.I18N_UI = {
   },
   en: {
     navHome: 'Home', navAbout: 'About', navSkills: 'Skills', navExp: 'Experience',
-    navProjects: 'Projects', navEdu: 'Education', navContact: 'Contact', navHonors: 'Honors', navArticles: 'Notes',
+    navProjects: 'Projects', navEdu: 'Education', navContact: 'Contact', navHonors: 'Honors', navArticles: 'Notes', navTools: 'Tools',
     btnResume: 'Download CV', btnEdit: 'Edit', btnContact: 'Contact Me',
     secAbout: 'About Me', secSkills: 'Skills', secExp: 'Experience', secProjects: 'Projects',
-    secEdu: 'Education', secContact: 'Contact', secHonors: 'Honors', secArticles: 'Tech Notes',
+    secEdu: 'Education', secContact: 'Contact', secHonors: 'Honors', secArticles: 'Tech Notes', secTools: 'Standalone Tools',
     articlesSub: 'Embedded development notes · updating',
+    toolsSub: 'Standalone Android / Windows tools · no board bridge required',
+    toolDownload: 'Download', toolGuide: 'Guide', toolRepo: 'Repository', toolSha: 'SHA-256', toolCopySha: 'Copy checksum', toolCopied: 'SHA-256 copied',
     honorsSub: 'Awards & Certificates',
     contactEmail: 'Email', contactPhone: 'Phone', contactLoc: 'Location', contactIntent: 'Target Role',
     editTitle: 'Edit Mode', editSub: 'Enter password', editPwd: 'Password', editBtn: 'Enter',
@@ -285,6 +289,97 @@ window.DATA_EN = {
       "date": "2026-08",
       "summary": "Key points from porting LVGL to an STM32F407 platform: display driver integration, framebuffer strategy, and CPU/memory tuning.",
       "content": "<p>Porting LVGL to a Cortex-M platform involves three layers: display driver, input driver and system tick.</p><p><b>Display driver:</b> implement flush_cb by writing the buffer to the LCD controller. Use double buffering so LVGL can draw into one buffer while the other is being flushed; with DMA the transfer runs in the background, leaving the CPU free to render.</p><p><b>Tick &amp; task:</b> drive lv_tick_inc() from the FreeRTOS tick hook, and call lv_timer_handler() in a low-priority task instead of blocking the main loop.</p><p><b>Performance:</b> enable the FPU for color conversion (RGB565 &lt;-&gt; ARGB8888) — on Cortex-M4F this can be several times faster; limit the number of active widgets and use partial drawing; cache frequently used styles instead of rebuilding them.</p><p>Start from the built-in porting examples (lv_port_disp, lv_port_indev) and keep the buffer size aligned to your frame dimensions for best DMA efficiency.</p>"
+    }
+  ]
+};
+
+window.DATA_EN.tools = {
+  "repoUrl": "https://github.com/winterainbow/microduck-tools",
+  "commonNote": "Both tools run standalone without any robot board bridge. Android APKs are locally signed; Windows launchers listen only on 127.0.0.1 and have no commercial code-signing certificate. Verify SHA-256 after download.",
+  "items": [
+    {
+      "name": "Bilibili Parser",
+      "version": "v1.0",
+      "updated": "2026-12-26",
+      "icon": "🎬",
+      "desc": "Paste a public share link, short link, BV ID or av ID to view video info, switch parts, and save cover or platform-provided media formats.",
+      "note": "Use only authorized content. Available formats depend on the platform; separate video/audio tracks are saved individually. \"Online Parser\" opens an independent third-party service (ParseDock) on demand.",
+      "files": [
+        {
+          "label": "Android APK",
+          "platform": "Android 8+",
+          "name": "B站解析-v1.0.apk",
+          "size": "41 KB",
+          "sha256": "46bff5c15e037bca36389872262f6165d29030aef17d9177d5188bc2022a551c",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0.apk"
+        },
+        {
+          "label": "Windows Launcher",
+          "platform": "Windows 10/11 x64",
+          "name": "B站解析-网页版-v1.0.exe",
+          "size": "6.69 MB",
+          "sha256": "33493d28e04555732fe48427679930294afa054eca5fa412c956632ebfb33180",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+        },
+        {
+          "label": "Full Package (source + docs)",
+          "platform": "All platforms",
+          "name": "B站解析-v1.0-完整补丁.zip",
+          "size": "6.81 MB",
+          "sha256": "19fc51009d47e53986fb252d824bb5f5bfe750bd6e9963928174e397c8e56215",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+        },
+        {
+          "label": "Installation Guide",
+          "platform": "Docs",
+          "name": "B站解析-v1.0-安装说明.txt",
+          "size": "2 KB",
+          "sha256": "",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+        }
+      ]
+    },
+    {
+      "name": "LAN Scanner",
+      "version": "v1.0",
+      "updated": "2026-12-26",
+      "icon": "📡",
+      "desc": "Inspect your local IP, subnet and gateway, discover devices on the current LAN, with stop, search, details and copy-IP support.",
+      "note": "Only scans directly connected private networks you are authorized to manage (max 254 addresses per run). Cached entries do not confirm online status. No SSH or remote control.",
+      "files": [
+        {
+          "label": "Android APK",
+          "platform": "Android 8+",
+          "name": "局域网扫描-v1.0.apk",
+          "size": "33 KB",
+          "sha256": "a90bc9d121d2494a24bfa5a4e9ed9d07065949e162e23066ffe3868274a4684c",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0.apk"
+        },
+        {
+          "label": "Windows Launcher",
+          "platform": "Windows 10/11 x64",
+          "name": "局域网扫描-网页版-v1.0.exe",
+          "size": "7.11 MB",
+          "sha256": "effff12692894c4b9b32c1ca8ef5af9a1334e708f22ce7ca2153fb9c5c6173c8",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+        },
+        {
+          "label": "Full Package (source + docs)",
+          "platform": "All platforms",
+          "name": "局域网扫描-v1.0-完整补丁.zip",
+          "size": "7.25 MB",
+          "sha256": "a3999a2be57d3626d6824779deeac61c6536876932412488df535d4fa58fbfcb",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+        },
+        {
+          "label": "Installation Guide",
+          "platform": "Docs",
+          "name": "局域网扫描-v1.0-安装说明.txt",
+          "size": "2 KB",
+          "sha256": "",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+        }
+      ]
     }
   ]
 };

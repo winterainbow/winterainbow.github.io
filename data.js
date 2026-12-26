@@ -7,7 +7,7 @@
  * ============================================================ */
 
 /* 数据版本号：每次内容/代码更新时递增，浏览器据此判断本地旧数据是否需要重建 */
-window.DATA_VERSION = 23;
+window.DATA_VERSION = 24;
 
 
 window.DEFAULT_DATA = {
@@ -236,6 +236,98 @@ window.DEFAULT_DATA = {
       "date": "2026-08",
       "summary": "结合在 STM32F407 平台移植 LVGL 的实践，总结显示驱动对接、帧缓冲策略与 CPU/内存占用优化的关键点。",
       "content": "<p>把 LVGL 移植到 Cortex-M 平台，核心是三层：显示驱动、输入驱动、系统节拍。</p><p><b>显示驱动：</b>实现 flush_cb，把缓冲区写到 LCD 控制器。用双缓冲让 LVGL 画一块、刷一块，配合 DMA 后台搬运，CPU 可以专心渲染。</p><p><b>节拍与任务：</b>在 FreeRTOS tick hook 里驱动 lv_tick_inc()，lv_timer_handler() 放低优先级任务，别阻塞主循环。</p><p><b>性能：</b>开 FPU 做颜色转换（RGB565 与 ARGB8888 互转），在 Cortex-M4F 上能快数倍；控制活跃控件数量、用局部绘制；复用 style 而不是反复重建。</p><p>从官方 porting 示例（lv_port_disp、lv_port_indev）起步，缓冲大小对齐帧尺寸，DMA 效率最高。</p>"
+    }
+  ]
+};
+
+/* 独立工具下载（托管于 github.com/winterainbow/microduck-tools） */
+window.DEFAULT_DATA.tools = {
+  "repoUrl": "https://github.com/winterainbow/microduck-tools",
+  "commonNote": "两款工具均独立运行，无需机器人板端桥接。安卓 APK 带本地签名；Windows 启动器仅监听 127.0.0.1，未使用商业代码签名证书。下载后建议核对 SHA-256。",
+  "items": [
+    {
+      "name": "B站解析",
+      "version": "v1.0",
+      "updated": "2026-12-26",
+      "icon": "🎬",
+      "desc": "接收或粘贴公开分享链接、短链、BV 号或 av 号，查看视频信息、切换分 P，按平台返回的格式保存封面及媒体。",
+      "note": "仅使用获授权的内容；可用格式由平台决定，分轨文件分别保存；“在线解析”为独立的第三方服务 ParseDock，按需打开。",
+      "files": [
+        {
+          "label": "Android 安装包",
+          "platform": "Android 8+",
+          "name": "B站解析-v1.0.apk",
+          "size": "41 KB",
+          "sha256": "46bff5c15e037bca36389872262f6165d29030aef17d9177d5188bc2022a551c",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0.apk"
+        },
+        {
+          "label": "Windows 网页版启动器",
+          "platform": "Windows 10/11 x64",
+          "name": "B站解析-网页版-v1.0.exe",
+          "size": "6.69 MB",
+          "sha256": "33493d28e04555732fe48427679930294afa054eca5fa412c956632ebfb33180",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+        },
+        {
+          "label": "完整补丁包（含源码与说明）",
+          "platform": "All platforms",
+          "name": "B站解析-v1.0-完整补丁.zip",
+          "size": "6.81 MB",
+          "sha256": "19fc51009d47e53986fb252d824bb5f5bfe750bd6e9963928174e397c8e56215",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+        },
+        {
+          "label": "安装与使用说明",
+          "platform": "Docs",
+          "name": "B站解析-v1.0-安装说明.txt",
+          "size": "2 KB",
+          "sha256": "",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/B%E7%AB%99%E8%A7%A3%E6%9E%90-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+        }
+      ]
+    },
+    {
+      "name": "局域网扫描",
+      "version": "v1.0",
+      "updated": "2026-12-26",
+      "icon": "📡",
+      "desc": "查看本机 IP、网段和网关，发现当前局域网设备，支持停止扫描、搜索、查看详情和复制 IP。",
+      "note": "仅扫描有权管理的直连私有网络，单次不超过 254 个地址；缓存条目不能确认在线；无 SSH 或远程控制。",
+      "files": [
+        {
+          "label": "Android 安装包",
+          "platform": "Android 8+",
+          "name": "局域网扫描-v1.0.apk",
+          "size": "33 KB",
+          "sha256": "a90bc9d121d2494a24bfa5a4e9ed9d07065949e162e23066ffe3868274a4684c",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0.apk"
+        },
+        {
+          "label": "Windows 网页版启动器",
+          "platform": "Windows 10/11 x64",
+          "name": "局域网扫描-网页版-v1.0.exe",
+          "size": "7.11 MB",
+          "sha256": "effff12692894c4b9b32c1ca8ef5af9a1334e708f22ce7ca2153fb9c5c6173c8",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-%E7%BD%91%E9%A1%B5%E7%89%88-v1.0.exe"
+        },
+        {
+          "label": "完整补丁包（含源码与说明）",
+          "platform": "All platforms",
+          "name": "局域网扫描-v1.0-完整补丁.zip",
+          "size": "7.25 MB",
+          "sha256": "a3999a2be57d3626d6824779deeac61c6536876932412488df535d4fa58fbfcb",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%8C%E6%95%B4%E8%A1%A5%E4%B8%81.zip"
+        },
+        {
+          "label": "安装与使用说明",
+          "platform": "Docs",
+          "name": "局域网扫描-v1.0-安装说明.txt",
+          "size": "2 KB",
+          "sha256": "",
+          "url": "https://github.com/winterainbow/microduck-tools/raw/main/%E5%B1%80%E5%9F%9F%E7%BD%91%E6%89%AB%E6%8F%8F-v1.0-%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.txt"
+        }
+      ]
     }
   ]
 };

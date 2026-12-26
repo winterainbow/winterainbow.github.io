@@ -389,7 +389,74 @@
     // 技术文章
     renderArticles();
 
+    // 独立工具下载
+    renderTools();
+
     applyEditMode();
+  }
+
+  // 独立工具下载卡片（含平台、大小、SHA-256 与下载按钮）
+  function renderTools() {
+    var box = $('#toolsBox');
+    if (!box) return;
+    var t = (data && data.tools) || null;
+    if (!t || !t.items || !t.items.length) { box.innerHTML = ''; return; }
+    var noteBox = $('#toolsCommonNote');
+    if (noteBox) noteBox.textContent = t.commonNote || '';
+    var downloadTxt = uiText('toolDownload');
+    var shaTxt = uiText('toolSha');
+    var copyTxt = uiText('toolCopySha');
+    var guideTxt = uiText('toolGuide');
+    var repoTxt = uiText('toolRepo');
+
+    box.innerHTML = t.items.map(function (tool) {
+      var fileRows = (tool.files || []).map(function (f) {
+        var isDoc = /\.txt$/i.test(f.name || '');
+        var btn = isDoc
+          ? '<a class="btn btn-sm btn-outline" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + guideTxt + '</a>'
+          : '<a class="btn btn-sm btn-primary" href="' + esc(f.url) + '" download="' + esc(f.name) + '" target="_blank" rel="noopener">' + downloadTxt + '</a>';
+        return '<div class="tool-file">' +
+          '<div class="tool-file-info">' +
+            '<div class="tool-file-label">' + esc(f.label) + '<span class="tool-platform">' + esc(f.platform || '') + '</span></div>' +
+            '<div class="tool-file-name">' + esc(f.name) + (f.size ? ' · ' + esc(f.size) : '') + '</div>' +
+          '</div>' + btn +
+        '</div>';
+      }).join('');
+      var hashes = (tool.files || []).filter(function (f) { return f.sha256; }).map(function (f) {
+        return '<div class="tool-hash-row"><div class="tool-hash-name">' + esc(f.name) + '</div>' +
+          '<div class="tool-hash-val"><code>' + esc(f.sha256) + '</code>' +
+          '<button type="button" class="btn btn-sm btn-ghost tool-copy-sha" data-sha="' + esc(f.sha256) + '" title="' + esc(copyTxt) + '">📋</button></div></div>';
+      }).join('');
+      return '<article class="tool-card">' +
+        '<div class="tool-head">' +
+          '<span class="tool-icon" aria-hidden="true">' + esc(tool.icon || '📦') + '</span>' +
+          '<div class="tool-head-text">' +
+            '<h3 class="tool-title">' + esc(tool.name) + '<span class="tool-version">' + esc(tool.version || '') + '</span></h3>' +
+            '<div class="tool-meta">' + esc(tool.updated || '') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="tool-desc">' + esc(tool.desc || '') + '</p>' +
+        '<div class="tool-files">' + fileRows + '</div>' +
+        (tool.note ? '<p class="tool-note">' + esc(tool.note) + '</p>' : '') +
+        (hashes ? '<details class="tool-hashes"><summary>' + shaTxt + '</summary>' + hashes + '</details>' : '') +
+        (t.repoUrl ? '<a class="tool-repo-link" href="' + esc(t.repoUrl) + '" target="_blank" rel="noopener">🔗 ' + repoTxt + ' ↗</a>' : '') +
+      '</article>';
+    }).join('');
+
+    $all('.tool-copy-sha').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-sha') || '';
+        var done = function () { btn.textContent = '✓'; setTimeout(function () { btn.textContent = '📋'; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = val; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          ta.remove();
+        }
+      });
+    });
   }
 
   // 技术文章渲染（卡片 + 展开阅读）
