@@ -7,7 +7,7 @@
   /* ---------- 存储 ---------- */
   /* 存储 key 按语言区分，避免中英文数据互相覆盖 */
   var STORAGE_KEY = 'portfolio_data_v1_' + (window.getLang ? window.getLang() : 'zh');
-  var RESUME_KEY = 'portfolio_resume_v1';
+  var RESUME_KEY = 'portfolio_resume_v2';
   /* 编辑密码哈希（反序混淆存储，运行时还原，避免源码中直接出现完整哈希） */
   var _h0 = '93e3047b94fd6efc908724c0e1c26be751aaa954c90e43503683fb95df1935d9';
   var EDIT_PWD_HASH = (function (s) { return s.split('').reverse().join(''); })(_h0);

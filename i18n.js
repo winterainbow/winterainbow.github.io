@@ -73,14 +73,40 @@ window.DATA_EN = {
     "avatar": "",
     "resumeName": "张振东-嵌入式软件-简历.pdf"
   },
-  "about": "<p>I am Zhendong Zhang, 22, an undergraduate student in Applied Electronic Technology Education at Guangdong Polytechnic Normal University, seeking a position as an electronics engineer / embedded software / MCU developer.</p><p>I work with mainstream MCU platforms including STM32, GD32 and ESP32, and I am proficient with the FreeRTOS RTOS and common communication interfaces such as I2C, SPI, UART, RS485 and CAN. I can independently build Python desktop tools (PyQt5 / Flask), with end-to-end capability from low-level drivers and algorithm design to whole-system integration.</p><p>I have contributed to R&D at Guangdong Zhong'an Technology and Guangdong Qifeng Nuclear Technology, working on security-inspection display systems and nuclide-separation automation control systems — independently handling hardware drivers, communication protocols and system integration. I won the National First Prize in the China Undergraduate Mathematical Contest in Modeling (CUMCM). I aim to build a long-term career in the Pearl River Delta / Yangtze River Delta region.</p>",
-  "skills": "<p>1. Proficient in <b>C, Python, MATLAB</b>; familiar with <b>I2C/SPI/MODBUS-RTU/UART/RS485/CAN/SDIO</b>; familiar with <b>LVGL</b> graphics library and <b>MQTT</b> IoT protocol; experience with MQTT-based device-to-cloud data upload, remote command dispatch and state sync; can build <b>Python desktop tools (PyQt5/Flask)</b> with serial/LAN communication and phone-based remote control.</p><p>2. Familiar with <b>ARM Cortex-M and RISC-V</b> architectures; development experience on <b>STM32/GD32/ESP32</b>; proficient in <b>GPIO, UART, PWM, ADC, DMA, SPI, I2C</b> peripheral drivers; knowledge of motor control: <b>PID closed-loop</b>, brushed DC (PWM), stepper (trapezoidal accel/decel, micro-stepping), BLDC (six-step commutation, basic FOC, X-CUBE-MCSDK-FUL); capable of cross-platform driver porting and BSP construction.</p><p>3. Proficient with <b>HAL / Standard Peripheral Library (STM32CubeMX + Keil5 or VSCode)</b> for init, interrupt and DMA configuration and debugging.</p><p>4. Solid fundamentals in <b>analog/digital circuits</b>, signals &amp; systems, electronic measurement and communication principles; able to read schematics; can design simple 4-layer PCBs with <b>LCEDA</b>.</p><p>5. Skilled with <b>FreeRTOS</b>: task management, preemptive scheduling and time-slicing; proficient in <b>semaphores, queues, event groups, task notifications</b>; interrupt management and critical-section protection; memory management and software timers; can independently <b>port, configure and trim FreeRTOS on STM32</b>.</p><p>6. Patient and detail-oriented, works well under pressure; comfortable with MS Office; able to read datasheets in English; proficient with AI-assisted tools (e.g., Claude Code) to boost development efficiency.</p><p><b>Certificates:</b> Electrician (Intermediate), 1+X Sensor Network Application Development (Intermediate), ISO9001 Internal Auditor.</p>",
+  "about": "<p>I am Zhendong Zhang, 22, an undergraduate student in Applied Electronic Technology Education at Guangdong Polytechnic Normal University, seeking a position as an electronics engineer / embedded software / MCU developer. I aim to build a long-term career in the Pearl River Delta / Yangtze River Delta region.</p><p>I work with STM32, GD32 and ESP32 MCU platforms and FreeRTOS, and am familiar with I2C, SPI, UART, RS485, CAN and MODBUS interfaces. I also have experience in <b>embedded Linux application development</b> (C / Rust / Python, multithreading, sockets, cross-compilation, device trees) and Python desktop tools (PyQt5 / Flask), covering the full chain from low-level drivers and industrial communication to motion control and whole-system bring-up.</p><p>I have contributed to R&D at Guangdong Zhong'an Technology (security-inspection display systems), Guangdong Qifeng Nuclear Technology (nuclide-separation automation), and Xiaoyin (Shanghai) Technology (bipedal robotics), independently handling drivers, communication protocols, RL policy deployment and system integration. I won the National First Prize in the China Undergraduate Mathematical Contest in Modeling (CUMCM).</p>",
+  "skills": "<p>1. <b>Embedded Linux application development</b>: proficient in C multithreading / multiprocessing (pthread, locks / condition variables, IPC), Socket (TCP/UDP) and serial programming; Makefile and cross-compilation; board-side deployment and hardware/software bring-up. Comfortable with Linux CLI and SSH debugging, service management and log analysis via systemctl, journalctl, ps, ss, and peripheral checks via serial / I2C / V4L2 tools. Knowledge of Linux character device drivers and device trees for peripheral adaptation and system troubleshooting.</p><p>2. <b>Programming &amp; communication</b>: proficient in C / Python / MATLAB; familiar with I2C / SPI / UART / RS485 / CAN / MODBUS wired interfaces and BLE / WiFi wireless, MQTT and TCP LAN communication, with experience in device-to-cloud data upload and remote command dispatch; can independently develop Python desktop tools (PyQt5/Flask) supporting serial, LAN and remote control.</p><p>3. <b>MCU development</b>: familiar with ARM Cortex-M and RISC-V architectures, with STM32 / GD32 / ESP32 (esp-idf) experience; proficient with HAL / Standard Peripheral Library (STM32CubeMX + Keil or VSCode) for GPIO / UART / PWM / ADC / DMA / SPI / I2C drivers and interrupt / DMA configuration; knowledge of motor control (PID, brushed / stepper / BLDC six-step commutation, basic FOC).</p><p>4. <b>RTOS</b>: familiar with FreeRTOS task scheduling and synchronization (semaphores, queues, event groups), critical-section management, memory management and porting / trimming.</p><p>5. <b>Hardware &amp; craftsmanship</b>: solid analog/digital circuit fundamentals, able to read schematics and design simple 4-layer PCBs with LCEDA; skilled with oscilloscope, multimeter and logic analyzer; able to read English datasheets and leverage AI coding tools (Codex, Claude) to improve efficiency.</p><p><b>Certificates:</b> Electrician (Intermediate), 1+X Sensor Network Application Development (Intermediate), ISO9001 Internal Auditor.</p>",
   "experience": [
+    {
+      "company": "Xiaoyin (Shanghai) Technology Co., Ltd.",
+      "role": "Embedded Software Engineer Assistant (Robotics)",
+      "period": "2026.09 - 2026.11",
+      "description": [
+        "<p><b>Domestic servo &amp; IMU communication</b>: based on the open-source MicroDuck project, adapted Feetech HD1910 servos and STC-bus IMU on top of the original DYNAMIXEL solution; implemented packet parsing, synchronized read/write, feedback conversion and timeout handling, enabling 15 servos and the IMU to share a single-wire TTL bus; calibrated joint zero position, direction, angle limits and IMU coordinate frame / range / quaternion data.</p>",
+        "<p><b>Motion policy training &amp; sim-to-real transfer</b>: adapted actuator models, joint parameters and task configurations in MuJoCo / mjlab with PPO; trained and evaluated walking and standing-up policies; exported ONNX and deployed onboard, verifying observation order, normalization and action mapping, and tuning action scaling, joint gains and posture parameters on the real robot.</p>",
+        "<p><b>Embedded Linux main controller</b>: maintained the Rust main controller and gamepad service, running policy inference, state collection and joint target dispatch in a ~50 Hz control loop; diagnosed bus packet loss, IMU timeouts, forward lean and gait yaw via telemetry and logs, and completed source fixes, cross-compilation, deployment and comparative validation.</p>",
+        "<p><b>Peripherals &amp; remote interaction</b>: adapted the IMX708 camera driver, device tree and GStreamer / WebRTC video pipeline; integrated Bluetooth gamepad key mapping and a web console communicating with the motion controller over Unix Socket for video viewing, command dispatch and status monitoring.</p>",
+        "<p><b>Other robotics platforms</b>: participated in mechanical assembly, wiring, servo installation / calibration, communication checks and whole-system bring-up on Open Duck and LeRobot platforms.</p>"
+      ],
+      "tags": [
+        "RK3566",
+        "Embedded Linux",
+        "C/Rust/Python",
+        "UART",
+        "I2C/I2S",
+        "Device Tree",
+        "systemd",
+        "MuJoCo/mjlab",
+        "PPO",
+        "ONNX Runtime",
+        "GStreamer/WebRTC"
+      ]
+    },
     {
       "company": "Guangdong Qifeng Nuclear Technology Co., Ltd.",
       "role": "Embedded MCU Development Engineer",
-      "period": "2026.07 - Present",
+      "period": "2026.07 - 2026.09",
       "description": [
+        "<p><b>Core responsibilities</b>: MCU / FPGA / RTOS platform development and maintenance (system porting, BSP adaptation, low-level architecture); software development for CAN, RS485, RS232 and MODBUS industrial protocols; PC-side debugging host and data acquisition tools (instrument control, parameter configuration, data export, device calibration); driver bring-up and whole-system verification with hardware engineers, supporting the full product lifecycle from requirement and prototyping to trial production, plus software version management.</p>",
         "<p><b>Multi-channel servo drive</b>: independently developed dual PCA9685 driving 19 servo valves via I2C dual-bus physical isolation; 100kHz down-shift + timeout retry achieved 99.9% communication success rate; FreeRTOS queue-based command batching solved multi-servo action synchronization.</p>",
         "<p><b>Stepper motor precision control</b>: secondary development of Runze fluid controller with trapezoidal accel/decel + 1/32 micro-stepping, miss-step rate &lt; 0.1%; closed-loop dispensing with non-contact liquid-level sensor.</p>",
         "<p><b>Communication reliability</b>: added CRC16 check + auto retransmission on RS485 bus, bit error rate &lt; 0.01%.</p>",
@@ -88,44 +114,110 @@ window.DATA_EN = {
         "<p><b>Hardware reliability design</b>: completed 100mm x 100mm pluggable core-board PCB layout; power-domain separation (logic 3.3V / servo 5V-10A) + staged power-up eliminated power-off spikes; power sequencing + PCA9685 safe-state init achieved zero spurious actuation.</p>",
         "<p><b>System integration</b>: end-to-end bring-up and protocol definition from embedded to host, interfacing mechanical structure, superconducting gun research and Ra/Ac separation processes.</p>"
       ],
-      "tags": ["STM32F407", "FreeRTOS", "PCA9685", "RS485/CRC16", "Runze Controller", "PyQt5/Flask", "LCEDA"]
+      "tags": [
+        "STM32F407",
+        "FreeRTOS",
+        "CAN/MODBUS",
+        "PCA9685",
+        "RS485/CRC16",
+        "Runze Controller",
+        "PyQt5/Flask",
+        "LCEDA"
+      ]
     },
     {
       "company": "Guangdong Zhong'an Technology Co., Ltd.",
       "role": "Software Assistant Engineer",
       "period": "2025.03 - 2025.06",
       "description": [
+        "<p><b>Core responsibilities</b>: embedded code development and debugging for security-inspection devices (handheld detectors, walk-through gates) on MCU platforms; color LCD interaction development including LVGL UI, animations, status display, resource management and response performance optimization; software requirement / design documentation and hardware/software co-debugging with the hardware team.</p>",
         "<p><b>Low-level hardware driver</b>: implemented an 8080 parallel TFT-LCD driver on STM32F407ZGT6 using the FSMC bus, with fine-tuned timing to fully utilize 168MHz bus concurrency.</p>",
         "<p><b>Performance optimization</b>: designed a DMA double-buffer frame architecture decoupling framebuffer transfer from CPU rendering; rebuilt the refresh logic, improving frame rate by 40%+ and eliminating tearing and stutter.</p>",
         "<p><b>System &amp; interaction framework</b>: introduced FreeRTOS to decouple UI rendering, peripheral polling and business logic into independent tasks, coordinated via semaphores and message queues; built a dynamic multi-level menu engine on a doubly linked list supporting dynamic node add/remove, level jumping and cursor management.</p>",
         "<p><b>LVGL integration</b>: full LVGL port to the F407 platform, adapted to the FreeRTOS tick, rewrote the display driver for DMA double buffering, and leveraged the FPU to achieve a fluid industrial-grade GUI under constrained resources.</p>"
       ],
-      "tags": ["STM32F407ZGT6", "8080 Parallel", "FreeRTOS", "DMA Double Buffer", "LVGL"]
+      "tags": [
+        "STM32F407ZGT6",
+        "8080 Parallel",
+        "FreeRTOS",
+        "DMA Double Buffer",
+        "LVGL"
+      ]
     }
   ],
   "projects": [
     {
+      "name": "STM32 + CAN Distributed BLDC FOC Two-Wheel Legged Robot",
+      "desc": "Personal project (2025.10-2025.11) covering mechanical design (SolidWorks lightweight chassis), embedded hardware/software and host tools; responsible for embedded software and host, achieving self-balancing, acceleration/deceleration and fall buffering. Control chain: PC host / phone (LAN) -> ESP32 motion controller -> CAN bus -> STM32 FOC driver board -> BLDC hub motors. FOC driver: ported SimpleFOC to HAL on STM32F103 with Clarke/Park transforms + SVPWM and AS5600 magnetic encoder feedback; CAN motor network: custom 1Mbps protocol supporting up to 8 motor nodes with 500Hz angle/speed feedback; balancing: ESP32 + MPU6050 attitude estimation with PID + LQR composite control and dual closed-loop leg control; host supports telemetry and online tuning.",
+      "tags": [
+        "STM32F103",
+        "SimpleFOC",
+        "CAN Bus",
+        "ESP32",
+        "MPU6050",
+        "PID/LQR",
+        "PyQt5"
+      ],
+      "link": ""
+    },
+    {
+      "name": "MicroDuck Bipedal Robot: Domestic Hardware Adaptation & Motion Control",
+      "desc": "Based on the open-source MicroDuck project, developed on Radxa ZERO 3W (RK3566), Feetech HD1910 domestic servos and a custom expansion board, covering low-level communication, motion policy training, embedded Linux adaptation and whole-system bring-up. Adapted HD1910 servos and STC-bus IMU to share a single-wire TTL bus across 15 servos; trained walking and standing-up policies with MuJoCo / mjlab + PPO and deployed ONNX onboard; maintained the Rust main controller (~50 Hz loop), and integrated IMX708 camera GStreamer / WebRTC video and a web console.",
+      "tags": [
+        "RK3566",
+        "Embedded Linux",
+        "HD1910",
+        "MuJoCo/PPO",
+        "ONNX Runtime",
+        "Rust",
+        "GStreamer/WebRTC"
+      ],
+      "link": ""
+    },
+    {
+      "name": "Multi-Channel Fluid Separation Control System (Mo-99/Tc-99m & Ra/Ac)",
+      "desc": "STM32F407 + dual PCA9685 driving 19 servo valves over I2C dual-bus physical isolation; 100kHz down-shift and timeout retry achieved 99.9% communication success; FreeRTOS queue batching solved multi-servo sync; PyQt5/Flask host for level adjustment, command queue dispatch and phone remote debugging; power-domain separation and power sequencing ensured zero spurious actuation.",
+      "tags": [
+        "STM32F407",
+        "FreeRTOS",
+        "PCA9685",
+        "RS485/CRC16",
+        "PyQt5/Flask",
+        "LCEDA"
+      ],
+      "link": ""
+    },
+    {
+      "name": "TFT-LCD Display System Optimization (Handheld Security Detector)",
+      "desc": "Implemented an 8080 parallel TFT-LCD driver on STM32F407ZGT6 over FSMC; DMA double-buffer architecture parallelized framebuffer transfer with CPU rendering, raising frame rate by 40%+; full LVGL port adapted to the FreeRTOS tick with FPU-accelerated graphics for a fluid industrial GUI.",
+      "tags": [
+        "STM32F407ZGT6",
+        "8080 Parallel",
+        "DMA Double Buffer",
+        "FreeRTOS",
+        "LVGL"
+      ],
+      "link": ""
+    },
+    {
       "name": "STM32 Two-Wheel Self-Balancing Robot",
       "desc": "STM32F103C8T6 + MPU6050, complementary-filter attitude estimation, cascade PID (angle / speed / steering loops); NRF24L01 2.4G remote + HC-05 Bluetooth + PyQt5 host with waveform plotting, online PID tuning and parameter import/export.",
-      "tags": ["STM32", "PID", "FreeRTOS", "PyQt5"],
+      "tags": [
+        "STM32",
+        "PID",
+        "FreeRTOS",
+        "PyQt5"
+      ],
       "link": ""
     },
     {
       "name": "CUMCM · National First Prize",
       "desc": "For a Yellow-River sediment monitoring problem, built a water-sediment flux analysis model and a SARIMA time-series forecasting model using Pearson correlation and Mann-Kendall trend tests; authored the paper and won the National First Prize.",
-      "tags": ["Mathematical Modeling", "Python", "Data Analysis"],
-      "link": ""
-    },
-    {
-      "name": "Multi-Channel Servo Drive System (Nuclide Separation)",
-      "desc": "STM32F407 + dual PCA9685 driving 19 servo valves over I2C dual-bus physical isolation; 100kHz down-shift and timeout retry achieved 99.9% communication success; FreeRTOS queue batching solved multi-servo sync; PyQt5/Flask host for level adjustment, command queue dispatch and phone remote debugging; power-domain separation and power sequencing ensured zero spurious actuation.",
-      "tags": ["STM32F407", "FreeRTOS", "PCA9685", "RS485/CRC16", "PyQt5/Flask", "LCEDA"],
-      "link": ""
-    },
-    {
-      "name": "TFT-LCD Display System Optimization (Security Inspection)",
-      "desc": "Implemented an 8080 parallel TFT-LCD driver on STM32F407ZGT6 over FSMC; DMA double-buffer architecture parallelized framebuffer transfer with CPU rendering, raising frame rate by 40%+; full LVGL port adapted to the FreeRTOS tick with FPU-accelerated graphics for a fluid industrial GUI.",
-      "tags": ["STM32F407ZGT6", "8080 Parallel", "DMA Double Buffer", "FreeRTOS", "LVGL"],
+      "tags": [
+        "Mathematical Modeling",
+        "Python",
+        "Data Analysis"
+      ],
       "link": ""
     }
   ],
@@ -144,12 +236,42 @@ window.DATA_EN = {
     }
   ],
   "personal": [
-    { "name": "CUMCM · National First Prize", "desc": "2023. Modeling & programming; built water-sediment flux and SARIMA forecasting models.", "file": null, "level": "National" },
-    { "name": "BRICS Vocational Skills Competition · National Third Prize", "desc": "2023. National selection round for the South Africa main venue (Agricultural IoT).", "file": null, "level": "National" },
-    { "name": "Academic Scholarship · First Class", "desc": "Two consecutive academic years (2022-2023, 2023-2024).", "file": null, "level": "University" },
-    { "name": "University \"Outstanding Student\"", "desc": "Two consecutive academic years (2022-2023, 2023-2024).", "file": null, "level": "University" },
-    { "name": "University \"Skill Star\"", "desc": "2022-2023 academic year.", "file": null, "level": "University" },
-    { "name": "Certificates", "desc": "Electrician (Intermediate), 1+X Sensor Network Application Development (Intermediate), ISO9001 Internal Auditor.", "file": null, "level": "Other" }
+    {
+      "name": "CUMCM · National First Prize",
+      "desc": "2023. Modeling & programming; built water-sediment flux and SARIMA forecasting models.",
+      "file": null,
+      "level": "National"
+    },
+    {
+      "name": "BRICS Vocational Skills Competition · National Third Prize",
+      "desc": "2023. National selection round for the South Africa main venue (Agricultural IoT).",
+      "file": null,
+      "level": "National"
+    },
+    {
+      "name": "Academic Scholarship · First Class",
+      "desc": "Two consecutive academic years (2022-2023, 2023-2024).",
+      "file": null,
+      "level": "University"
+    },
+    {
+      "name": "University \"Outstanding Student\"",
+      "desc": "Two consecutive academic years (2022-2023, 2023-2024).",
+      "file": null,
+      "level": "University"
+    },
+    {
+      "name": "University \"Skill Star\"",
+      "desc": "2022-2023 academic year.",
+      "file": null,
+      "level": "University"
+    },
+    {
+      "name": "Certificates",
+      "desc": "Electrician (Intermediate), 1+X Sensor Network Application Development (Intermediate), ISO9001 Internal Auditor.",
+      "file": null,
+      "level": "Other"
+    }
   ],
   "articles": [
     {
